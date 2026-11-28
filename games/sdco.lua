@@ -1,5 +1,5 @@
 loadstring(game:HttpGet("https://github.com/SCRIPTHUB-dev-god/User-Interface/releases/download/loader/fire-ui.lua"))()
-local library = GetLibrary("v1.0.2")
+local library = GetLibrary("latest")
 
 library:CreateTheme({
     name = "Ametis",
