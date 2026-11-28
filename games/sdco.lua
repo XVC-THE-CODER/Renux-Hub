@@ -30,7 +30,7 @@ local loading = window:AddLoadingScreen({
     title = "Renux Hub",
     textload = "loading...",
     indicatorload = true,
-    duration = 5,
+    duration = 4,
 })
 
 window:AddTag({
