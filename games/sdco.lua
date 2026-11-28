@@ -1,5 +1,5 @@
 loadstring(game:HttpGet("https://github.com/SCRIPTHUB-dev-god/User-Interface/releases/download/loader/fire-ui.lua"))()
-local library = GetLibrary("latest")
+local library = GetLibrary("v1.0.2")
 
 library:CreateTheme({
     name = "Ametis",
@@ -20,7 +20,17 @@ local window = library:window({
     theme = "Ametis",
     fileName = "RENUX-HUB_save",
     autoshow = true,
-    addbacksound = false
+    addbacksound = false,
+    CanAutoSave = true,
+    infoTag = true,
+    blur = true
+})
+
+local loading = window:AddLoadingScreen({
+    title = "Renux Hub",
+    textload = "loading...",
+    indicatorload = true,
+    duration = 5,
 })
 
 window:AddTag({
@@ -52,7 +62,7 @@ suptab:Addbutton({
 })
 
 local tabMain = window:AddTab("Main", "house")
-local mainSection = tabMain:section({
+local mainSection = tabMain:AddSection({
     title = "Main Features",
     icon = "house",
     opened = false
@@ -65,12 +75,12 @@ local manualBox = tabBox:AddTab("Manual")
 local statusBox = tabBox:AddTab("Status")
 
 local tabMisc = window:AddTab("Misc", "server")
-local serverSection = tabMisc:section({ title = "Server", icon = "settings", opened = false })
-local playerSection = tabMisc:section({ title = "Player", icon = "eye", opened = false })
-local localPlayerSection = tabMisc:section({ title = "Local Player", icon = "user", opened = false })
+local serverSection = tabMisc:AddSection({ title = "Server", icon = "settings", opened = false })
+local playerSection = tabMisc:AddSection({ title = "Player", icon = "eye", opened = false })
+local localPlayerSection = tabMisc:AddSection({ title = "Local Player", icon = "user", opened = false })
 
 local tabSettingUI = window:AddTab("Setting UI", "settings")
-local settingUISection = tabSettingUI:section({ title = "Setting UI", icon = "settings", opened = false })
+local settingUISection = tabSettingUI:AddSection({ title = "Setting UI", icon = "settings", opened = false })
 
 getgenv().FarmEnabled = false
 getgenv().AutoRebirth = false
@@ -1283,7 +1293,7 @@ serverSection:Addtoggle({
     end
 })
 
-localPlayerSection:Addtoggle({
+local test = localPlayerSection:Addtoggle({
     title = "Infinite Jump",
     value = false,
     callback = function(state)
@@ -1882,6 +1892,15 @@ settingUISection:Addbutton({
     end
 })
 
+local code = settingUISection:AddCode({
+    title = "Contoh",
+    content = [[print("hi")
+print("line 2") -- e-e everyone falls and sum time 
+print("line 3")]],
+    numline = true,
+    btncopy = true,
+})
+
 statusPrgf = statusBox:AddParagraph({
     Title = "Status",
     Desc = "• stage : ".. tostring(GetStageFromLeaderstats() or GetCurrentStageUI() or getgenv().CurrentCheckpoint).. "\n• mode : ".. string.lower(getgenv().TPMode).. "\n• ping : 0 ms\n• fps : 60\n• executor : ".. ExecutorName.. "\n• player in server : ".. #game.Players:GetPlayers().. "/".. game.Players.MaxPlayers,
@@ -1904,3 +1923,5 @@ task.spawn(function()
         end
     end
 end)
+
+test:SetValue(true)
