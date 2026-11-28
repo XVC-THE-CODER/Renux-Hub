@@ -22,7 +22,7 @@ local window = library:window({
     autoshow = true,
     addbacksound = false,
     CanAutoSave = true,
-    infoTag = true,
+    infotag = true,
     blur = true
 })
 
