@@ -99,7 +99,9 @@ local ok, err = pcall(function()
         icon = "moon",
         theme = "Ametis",
         autoshow = true,
-        addbacksound = false
+        addbacksound = false,
+        infotag = true,
+        blur = true
     })
 end)
 
@@ -112,9 +114,18 @@ if not ok or not window then
         icon = "moon",
         theme = "Ametis",
         autoshow = true,
-        addbacksound = false
+        addbacksound = false,
+        infotag = true,
+        blur = true
     })
 end
+
+local loading = window:AddLoadingScreen({
+    title = "Renux Hub",
+    textload = "loading...",
+    indicatorload = true,
+    duration = 4,
+})
 
 pcall(function()
     if window and window.SetVisible then
